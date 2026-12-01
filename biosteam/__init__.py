@@ -13,7 +13,8 @@
 
 """
 from __future__ import annotations
-__version__ = '2.55.5'
+__version__ = '2.55.5+fof'
+FORK_OWNER = 'griffindMIT'
 
 #: Chemical engineering plant cost index (defaults to 567.5 at 2017).
 CE: float = 567.5 
