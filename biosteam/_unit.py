@@ -3005,6 +3005,10 @@ class Unit:
                     'note that utilities from auxiliary units are already automatically '
                     'added to main unit operation'
                 )
+
+    def _select_material_of_construction(self):
+        material = 'Carbon Steel' # Placeholder for user-defined material selection logic
+        return material # Default material of construction
     
     def _summary(self, design_kwargs=None, cost_kwargs=None, lca_kwargs=None):
         """Run design/cost/LCA algorithms and compile results."""
@@ -3012,6 +3016,10 @@ class Unit:
         if not (self._design or self._cost): return
         if not self._skip_simulation_when_inlets_are_empty or not all([i.isempty() for i in self._ins]): 
             self._design(**design_kwargs) if design_kwargs else self._design()
+
+            # material
+            self.design_results['Auto Material'] = self._select_material_of_construction()
+
             self._cost(**cost_kwargs) if cost_kwargs else self._cost()
             self._lca(**lca_kwargs) if lca_kwargs else self._lca()
             self._check_utilities()
